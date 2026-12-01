@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('agents', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('phone_number_operator_id')->nullable();
+            $table->foreign('phone_number_operator_id')->references('id')->on('phone_number_operators');
+            $table->unsignedBigInteger('dni_type_id')->nullable();
+            $table->foreign('dni_type_id')->references('id')->on('dni_types');
+            $table->string('name')->nullable();
+            $table->string('dni')->nullable();
+            $table->string('phone_number')->nullable();
+            $table->string('key')->nullable();
+            $table->boolean('hidden')->nullable()->default(false);
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('agents');
+    }
+};
