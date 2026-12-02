@@ -23,7 +23,12 @@ class VisitorFormRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'phone_number_operator_id' => ['required', 'exists:phone_number_operators,id'],
+            'agent_id'                 => $this->agent_id ? ['required', 'exists:agents,id'] : '',
+            'name'                     => ['required', 'max:50'],
+            'email'                    => ['required', 'max:50', 'email'],
+            'phone_number'             => ['required', 'min:7', 'max:7'],
+            'ship_values_id.*'         => !empty($this->ship_values_id) ? ['exists:ship_values,id'] : '',
         ];
     }
 }

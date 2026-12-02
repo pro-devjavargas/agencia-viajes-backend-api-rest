@@ -26,6 +26,7 @@ return new class extends Migration
             $table->string('email')->nullable();
             $table->string('dni')->nullable();
             $table->string('agent_name')->nullable();
+            $table->boolean('asistence')->nullable()->default(false);
             $table->timestamps();
         });
     }

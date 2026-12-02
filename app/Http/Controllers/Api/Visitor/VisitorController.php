@@ -40,7 +40,11 @@ class VisitorController extends Controller
 
     public function store(VisitorFormRequest $request)
     {
-        //
+        $current_event_id = CurrentEvent::where('open_service', true)->select('id')->first()?->id;
+        
+        return response()->json([
+            'request' => $request->validated(),
+        ]);
     }
 
     public function show(string $id)

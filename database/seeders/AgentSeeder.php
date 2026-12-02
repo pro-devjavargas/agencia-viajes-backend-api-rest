@@ -40,11 +40,6 @@ class AgentSeeder extends Seeder
                 'hidden' => false,
             ],
             [
-                'name'   => 'Jelisbeth Cordero',
-                'key'    => null,
-                'hidden' => false,
-            ],
-            [
                 'name'   => 'Jose Vera',
                 'key'    => null,
                 'hidden' => false,

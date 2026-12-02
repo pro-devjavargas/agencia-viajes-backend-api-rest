@@ -3,6 +3,7 @@
 namespace App\Models\CurrentEvent;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Visitor\Visitor;
 
 class CurrentEvent extends Model
 {
@@ -21,4 +22,9 @@ class CurrentEvent extends Model
         'open_service',
         'close_message',
     ];
+
+    public function visitors()
+    {
+        return $this->hasMany(DniType::class);
+    }
 }
