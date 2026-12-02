@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             PhoneNumberOperatorSeeder::class,
             AgentSeeder::class,
             ShipValueSeeder::class,
+            CurrentEventSeeder::class,
         ]);
     }
 }

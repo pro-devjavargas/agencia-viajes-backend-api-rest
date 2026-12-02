@@ -16,15 +16,19 @@ class ShipValueSeeder extends Seeder
         $seeds = [
             [
                 'title' => '🚢 Viajar a precios preferenciales en cruceros y hoteles de lujo',
+                'order' => 1,
             ],
             [
                 'title' => '💼 Generar ingresos extra / Construir tu negocio en la industria del turismo',
+                'order' => 2,
             ],
             [
                 'title' => '🌐 Conocer la comunidad e inspirarme',
+                'order' => 3,
             ],
             [
                 'title' => '🔍 Curiosidad / Quiero escuchar la información completa',
+                'order' => 4,
             ],
         ];
 
@@ -32,6 +36,7 @@ class ShipValueSeeder extends Seeder
         {
             ShipValue::create([
                 'title' => $seed['title'],
+                'order' => $seed['order'],
             ]);
         }
     }

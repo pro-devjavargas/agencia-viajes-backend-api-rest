@@ -11,6 +11,7 @@ class ShipValue extends Model
         'title',
         'description',
         'icon',
+        'order',
     ];
 
     public function visitors()

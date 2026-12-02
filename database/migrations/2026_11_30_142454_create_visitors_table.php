@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('visitors', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('current_event_id')->nullable();
+            $table->foreign('current_event_id')->references('id')->on('current_events')->onDelete('cascade');
             $table->unsignedBigInteger('phone_number_operator_id')->nullable();
             $table->foreign('phone_number_operator_id')->references('id')->on('phone_number_operators');
             $table->unsignedBigInteger('agent_id')->nullable();

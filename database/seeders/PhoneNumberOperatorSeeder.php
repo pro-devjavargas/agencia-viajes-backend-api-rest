@@ -34,20 +34,20 @@ class PhoneNumberOperatorSeeder extends Seeder
                 'code' => '0422',
             ],
             [
-                'name' => 'Movilnet',
-                'code' => '0416',
-            ],
-            [
-                'name' => 'Movilnet',
-                'code' => '0426',
-            ],
-            [
                 'name' => 'Movistar',
                 'code' => '0414',
             ],
             [
                 'name' => 'Movistar',
                 'code' => '0424',
+            ],
+            [
+                'name' => 'Movilnet',
+                'code' => '0416',
+            ],
+            [
+                'name' => 'Movilnet',
+                'code' => '0426',
             ],
         ];
 

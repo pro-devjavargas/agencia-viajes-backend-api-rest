@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('description')->nullable();
             $table->string('icon')->nullable();
+            $table->integer('order')->nullable();
             $table->timestamps();
         });
     }
