@@ -21,7 +21,7 @@ class Visitor extends Model
         'email',
         'dni',
         'agent_name',
-        'asistence',
+        'assist_confirmation',
     ];
 
     public function setNameAttribute($value)

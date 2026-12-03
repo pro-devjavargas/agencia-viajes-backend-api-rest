@@ -7,9 +7,11 @@ use Illuminate\Http\Request;
 use App\Models\CurrentEvent\CurrentEvent;
 use App\Http\Requests\Api\Visitor\VisitorFormRequest;
 use App\Models\PhoneNumberOperator\PhoneNumberOperator;
+use App\Models\Visitor\Visitor;
 use App\Models\Agent\Agent;
 use App\Models\ShipValue\ShipValue;
 use App\Models\DniType\DniType;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class VisitorController extends Controller
 {
@@ -17,7 +19,7 @@ class VisitorController extends Controller
     {
         $current_event = CurrentEvent::orderBy('id')->first();
         $operators     = PhoneNumberOperator::orderBy('id')->select('id', 'code as name')->get();
-        $agents        = Agent::orderBy('name')->select('id', 'name', 'key')->get();
+        $agents        = Agent::orderBy('id')->select('id', 'name', 'key')->get();
         $shipValues    = ShipValue::orderBy('order')->select('id', 'title as name')->get();
         // $dniTypes      = DniType::orderBy('id')->select('id', 'iso as name')->get();
 
@@ -40,11 +42,22 @@ class VisitorController extends Controller
 
     public function store(VisitorFormRequest $request)
     {
-        $current_event_id = CurrentEvent::where('open_service', true)->select('id')->first()?->id;
+        // $current_event_id = CurrentEvent::where('open_service', true)->select('id')->first()?->id;
+        try
+        {
+            $newVisitor = new Visitor($request->validated());
+            $newVisitor->save();
+            $newVisitor->ship_values()->sync($request->ship_values_id);
         
-        return response()->json([
-            'request' => $request->validated(),
-        ]);
+            return response()->json([
+                'done'    => true,
+                'visitor' => $newVisitor->name,
+            ]);
+        }
+        catch(ModelNotFoundException $ex)
+        {
+            return response()->json(['error' => 'Internal Server Error'], 500);
+        }
     }
 
     public function show(string $id)
