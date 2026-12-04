@@ -26,6 +26,7 @@ return [
 
     'allowed_origins'          => array_filter([
         env('FRONTEND_URL'),
+        env('BACKEND_URL'),
     ]),
 
 ];

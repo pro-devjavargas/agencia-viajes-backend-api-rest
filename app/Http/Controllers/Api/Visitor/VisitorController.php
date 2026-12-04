@@ -32,10 +32,10 @@ class VisitorController extends Controller
         }, $shipValues->toArray());
 
         return response()->json([
-            'evento'        => $current_event,
-            'operadoras'    => $operators,
-            'ejecutivos'    => $agents,
-            'preferencias'  => $shipValues,
+            'evento'       => $current_event,
+            'operadoras'   => $operators,
+            'agentes'      => $agents,
+            'preferencias' => $shipValues,
             // 'documentacion' => $dniTypes,
         ]);
     }
@@ -48,7 +48,7 @@ class VisitorController extends Controller
             $newVisitor = new Visitor($request->validated());
             $newVisitor->save();
             $newVisitor->ship_values()->sync($request->ship_values_id);
-        
+
             return response()->json([
                 'done'    => true,
                 'visitor' => $newVisitor->name,
