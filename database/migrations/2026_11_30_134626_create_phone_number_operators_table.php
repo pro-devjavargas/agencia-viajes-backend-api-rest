@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('code');
+            $table->string('foreign_code');
+            $table->string('plus_code');
             $table->timestamps();
         });
     }

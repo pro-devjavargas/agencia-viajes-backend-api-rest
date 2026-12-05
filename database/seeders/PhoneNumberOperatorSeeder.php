@@ -26,36 +26,50 @@ class PhoneNumberOperatorSeeder extends Seeder
     {
         $seeds = [
             [
-                'name' => 'Digitel',
-                'code' => '0412',
+                'name'         => 'Digitel',
+                'code'         => '0412',
+                'foreign_code' => '58412',
+                'plus_code'    => '+58412',
             ],
             [
-                'name' => 'Digitel',
-                'code' => '0422',
+                'name'         => 'Digitel',
+                'code'         => '0422',
+                'foreign_code' => '58422',
+                'plus_code'    => '+58422',
             ],
             [
-                'name' => 'Movistar',
-                'code' => '0414',
+                'name'         => 'Movistar',
+                'code'         => '0414',
+                'foreign_code' => '58414',
+                'plus_code'    => '+58414',
             ],
             [
-                'name' => 'Movistar',
-                'code' => '0424',
+                'name'         => 'Movistar',
+                'code'         => '0424',
+                'foreign_code' => '58424',
+                'plus_code'    => '+58424',
             ],
             [
-                'name' => 'Movilnet',
-                'code' => '0416',
+                'name'         => 'Movilnet',
+                'code'         => '0416',
+                'foreign_code' => '58416',
+                'plus_code'    => '+58416',
             ],
             [
-                'name' => 'Movilnet',
-                'code' => '0426',
+                'name'         => 'Movilnet',
+                'code'         => '0426',
+                'foreign_code' => '58426',
+                'plus_code'    => '+58426',
             ],
         ];
 
         foreach ($seeds as $seed)
         {
             PhoneNumberOperator::create([
-                'name' => $seed['name'],
-                'code' => $seed['code'],
+                'name'         => $seed['name'],
+                'code'         => $seed['code'],
+                'foreign_code' => $seed['foreign_code'],
+                'plus_code'    => $seed['plus_code'],
             ]);
         }
     }
