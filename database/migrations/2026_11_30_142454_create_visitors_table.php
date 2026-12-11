@@ -26,6 +26,8 @@ return new class extends Migration
             $table->string('email')->nullable();
             $table->string('dni')->nullable();
             $table->string('agent_name')->nullable();
+            $table->string('code')->nullable();
+            $table->boolean('confirmation')->nullable()->default(false);
             $table->boolean('assist_confirmation')->nullable()->default(false);
             $table->timestamps();
         });

@@ -28,7 +28,7 @@ class VisitorResource extends JsonResource
                 {
                     return $shipValue->title;
                 }),
-            'created_at' => $this->created_at,
+            'created_at' => fechaFormatoLatinoamericano($this->created_at),
         ];
     }
 }

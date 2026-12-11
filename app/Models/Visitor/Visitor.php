@@ -21,12 +21,19 @@ class Visitor extends Model
         'email',
         'dni',
         'agent_name',
+        'code',
+        'confirmation',
         'assist_confirmation',
     ];
 
     public function setNameAttribute($value)
     {
         $this->attributes['name'] = ucwords($value);
+    }
+
+    public function setAgentNameAttribute($value)
+    {
+        $this->attributes['agent_name'] = ucwords($value);
     }
 
     public function current_event()

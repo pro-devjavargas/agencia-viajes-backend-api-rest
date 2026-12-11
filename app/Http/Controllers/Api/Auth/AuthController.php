@@ -64,7 +64,7 @@ class AuthController extends Controller
         $request->user()->token()->revoke();
 
         return response()->json([
-            'message' => 'Sesión cerrada y token revocado.',
+            'message' => 'Token revoked successfully',
         ]);
     }
 }

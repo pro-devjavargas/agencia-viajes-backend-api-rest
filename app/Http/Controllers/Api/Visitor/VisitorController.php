@@ -11,6 +11,7 @@ use App\Models\Visitor\Visitor;
 use App\Models\Agent\Agent;
 use App\Models\ShipValue\ShipValue;
 use App\Models\DniType\DniType;
+use App\Events\Api\Visitor\VisitorCreateEvent;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class VisitorController extends Controller
@@ -42,12 +43,14 @@ class VisitorController extends Controller
 
     public function store(VisitorFormRequest $request)
     {
-        // $current_event_id = CurrentEvent::where('open_service', true)->select('id')->first()?->id;
         try
         {
+            // $current_event_id = CurrentEvent::where('open_service', true)->select('id')->first()?->id;
             $newVisitor = new Visitor($request->validated());
             $newVisitor->save();
             $newVisitor->ship_values()->sync($request->ship_values_id);
+
+            event(new VisitorCreateEvent($newVisitor));
 
             return response()->json([
                 'done'    => true,
