@@ -18,6 +18,7 @@ return new class extends Migration
             $table->unsignedBigInteger('dni_type_id')->nullable();
             $table->foreign('dni_type_id')->references('id')->on('dni_types');
             $table->string('name')->nullable();
+            $table->string('email')->nullable();
             $table->string('dni')->nullable();
             $table->string('phone_number')->nullable();
             $table->string('key')->nullable();

@@ -13,7 +13,7 @@ use Illuminate\Queue\SerializesModels;
 use App\Models\Visitor\Visitor;
 use App\Http\Resources\Backend\Visitor\VisitorResource;
 
-class VisitorCreateEvent implements ShouldBroadcastNow
+class VisitorCreateEvent implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 

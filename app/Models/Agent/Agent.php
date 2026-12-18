@@ -13,6 +13,7 @@ class Agent extends Model
         'phone_number_operator_id',
         'dni_type_id',
         'name',
+        'email',
         'dni',
         'phone_number',
         'key',

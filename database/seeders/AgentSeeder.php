@@ -15,47 +15,62 @@ class AgentSeeder extends Seeder
     {
         $seeds = [
             [
-                'name'   => 'Bryan Ramos',
+                'name'   => 'John Doe',
+                'email'  => 'john.doe@example.com',
                 'key'    => null,
                 'hidden' => false,
             ],
             [
-                'name'   => 'Ederlith Pacheco',
+                'name'   => 'Jane Smith',
+                'email'  => 'jane.smith@example.com',
                 'key'    => null,
                 'hidden' => false,
             ],
             [
-                'name'   => 'Edriana Vega',
+                'name'   => 'Michael Johnson',
+                'email'  => 'michael.johnson@example.com',
                 'key'    => null,
                 'hidden' => false,
             ],
             [
-                'name'   => 'Elio Nuñez',
+                'name'   => 'Emily Davis',
+                'email'  => 'emily.davis@example.com',
                 'key'    => null,
                 'hidden' => false,
             ],
             [
-                'name'   => 'Jelisbeth Cordero',
+                'name'   => 'David Wilson',
+                'email'  => 'david.wilson@example.com',
                 'key'    => null,
                 'hidden' => false,
             ],
             [
-                'name'   => 'Jose Vera',
+                'name'   => 'Sarah Miller',
+                'email'  => 'sarah.miller@example.com',
                 'key'    => null,
                 'hidden' => false,
             ],
             [
-                'name'   => 'María Ramos',
+                'name'   => 'James Brown',
+                'email'  => 'james.brown@example.com',
                 'key'    => null,
                 'hidden' => false,
             ],
             [
-                'name'   => 'Vianny Ortega',
+                'name'   => 'Robert Anderson',
+                'email'  => 'robert.anderson@example.com',
+                'key'    => null,
+                'hidden' => false,
+            ],
+            [
+                'name'   => 'Ashley Thomas',
+                'email'  => 'ashley.thomas@example.com',
                 'key'    => null,
                 'hidden' => false,
             ],
             [
                 'name'   => 'Otro',
+                'email'  => 'otro@example.com',
                 'key'    => 'otro',
                 'hidden' => true,
             ],
@@ -65,6 +80,7 @@ class AgentSeeder extends Seeder
         {
             Agent::create([
                 'name'   => $seed['name'],
+                'email'  => $seed['email'],
                 'key'    => $seed['key'],
                 'hidden' => $seed['hidden'],
             ]);

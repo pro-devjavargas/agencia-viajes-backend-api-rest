@@ -47,6 +47,7 @@ class VisitorController extends Controller
         {
             // $current_event_id = CurrentEvent::where('open_service', true)->select('id')->first()?->id;
             $newVisitor = new Visitor($request->validated());
+            $newVisitor->code = random_code(6);
             $newVisitor->save();
             $newVisitor->ship_values()->sync($request->ship_values_id);
 
