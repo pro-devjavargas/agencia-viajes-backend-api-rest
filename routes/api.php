@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Visitor\VisitorController;
 use App\Http\Controllers\Backend\Visitor\VisitorBackendController;
+use App\Http\Controllers\Backend\Agent\AgentBackendController;
 use App\Http\Controllers\Api\Auth\AuthController;
 
 // Route::get('/user', function (Request $request) {
@@ -20,6 +21,7 @@ Route::group(['middleware' => ['cors', 'auth:api'], 'prefix' => 'admin',], funct
 {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/visitantes', [VisitorBackendController::class, 'index']);
+    Route::get('/agentes', [AgentBackendController::class, 'index']);
 });
 
 // Permite máximo 15 peticiones por minuto desde la misma IP

@@ -16,6 +16,7 @@ class Agent extends Model
         'email',
         'dni',
         'phone_number',
+        'code',
         'key',
         'hidden',
     ];

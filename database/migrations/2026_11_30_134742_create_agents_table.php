@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('email')->nullable();
             $table->string('dni')->nullable();
             $table->string('phone_number')->nullable();
+            $table->string('code')->nullable();
             $table->string('key')->nullable();
             $table->boolean('hidden')->nullable()->default(false);
             $table->timestamps();

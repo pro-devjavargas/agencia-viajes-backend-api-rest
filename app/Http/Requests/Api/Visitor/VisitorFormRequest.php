@@ -24,7 +24,7 @@ class VisitorFormRequest extends FormRequest
     {
         return [
             'phone_number_operator_id' => ['required', 'exists:phone_number_operators,id'],
-            'agent_id'                 => ['required', 'exists:agents,id'],
+            'agent_id'                 => $this->agent_text === false ? ['required', 'exists:agents,id'] : '',
             'name'                     => ['required', 'max:50'],
             'email'                    => ['required', 'max:50', 'email'],
             'phone_number'             => ['required', 'min:7', 'max:7'],
